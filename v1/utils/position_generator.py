@@ -1,6 +1,11 @@
 import random
 import math
-from constants import WINDOW_WIDTH, WINDOW_HEIGHT, GAME_AREA_MARGIN, MIN_PLAYER_SPACING
+from utils.globalconstants import (
+    WINDOW_WIDTH, 
+    WINDOW_HEIGHT, 
+    GAME_AREA_MARGIN, 
+    MIN_PLAYER_SPACING
+)
 
 def generate_random_positions(num_players):
     """

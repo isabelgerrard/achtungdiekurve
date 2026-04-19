@@ -1,26 +1,28 @@
 import pygame
 from player import Player
-import globalconstants as C
+from utils.globalconstants import (
+    MAX_PLAYERS,
+    PLAYER_NAMES
+)
+# Or use: import utils.globalconstants as GC    
 
+import screens.ui.controls_screen_ui as ui
+# from screens.ui.controls_screen_ui import ControlsScreenUI
 
-# from screens.ui.intro_screen_ui import IntroScreenUI
-
-class IntroScreenState:
-    """Class to hold the current state of the intro screen"""
+class ControlsScreenState:
+    """Class to hold the current state of the controls screen"""
     def __init__(self):
-        self.players = []  # List of Player objects
+        self.players = []  # List of Player objects 
         self.waiting_for_key = False
         self.current_player = None
         self.current_key = None  # 'left' or 'right'
-        # List of available player names in the order they should be added
-        # self.available_player_names = C.PLAYER_NAMES
 
-class IntroScreen:
+class ControlsScreen:
     def __init__(self, game):
         self.game = game
-        self.state = IntroScreenState()
-        self.ui = IntroScreenUI(game)
-        self.max_players = C.MAX_PLAYERS
+        self.state = ControlsScreenState()
+        self.ui = ui.ControlsScreenUI(game)
+        self.max_players = MAX_PLAYERS
         
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
@@ -31,11 +33,11 @@ class IntroScreen:
                 self.game.change_screen(GameScreen(self.game, self.state.players))
             else:
                 # Check if key corresponds to a player selection
-                for player_name, info in C.PLAYER_UI_POSITIONS.items():
+                for player_name, info in self.ui.PLAYER_UI_POSITIONS.items():
                     if event.key == info["key"]:
                         self.select_player(player_name)
                         break
-        
+
         elif event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  # Left click
                 clicked_player = self.ui.get_clicked_player(event.pos)
@@ -55,7 +57,7 @@ class IntroScreen:
     def select_player(self, player_name):
         """Handle player selection by name"""
         if not self.state.waiting_for_key:  # Only allow selection if not waiting for keys
-            player_index = C.PLAYER_NAMES.index(player_name)
+            player_index = PLAYER_NAMES.index(player_name)
             if player_index < self.max_players:
                 player = Player(
                     name=player_name,

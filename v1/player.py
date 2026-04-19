@@ -1,20 +1,25 @@
 import pygame
 import math
-from constants import PLAYER_RADIUS, PLAYER_SPEED, TRAIL_WIDTH, PLAYER_COLORS
+from utils.globalconstants import (
+    DEFAULT_RADIUS, 
+    DEFAULT_SPEED, 
+    TRAIL_WIDTH,    
+    PLAYER_COLORS
+)
 
 class Player:
-    def __init__(self, name, x, y, left_key, right_key):
+    def __init__(self, name, left_key, right_key):
         self.name = name
-        self.x = x
-        self.y = y
+        # self.x = x
+        # self.y = y
         self.trail_color = PLAYER_COLORS[name]  # Get color based on player name
         self.head_color = PLAYER_COLORS["head"]  # Common head color
-        self.radius = PLAYER_RADIUS
-        self.speed = PLAYER_SPEED
+        self.radius = DEFAULT_RADIUS
+        self.speed = DEFAULT_SPEED
         self.angle = 0  # angle in degrees
         self.left_key = left_key
         self.right_key = right_key
-        self.trail = [(x, y)]  # Start trail with initial position
+        # self.trail = [(x, y)]  # Start trail with initial position
         
     def move(self):
         # Check for key presses and update angle

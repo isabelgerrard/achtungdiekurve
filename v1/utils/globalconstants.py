@@ -46,9 +46,11 @@ PLAYER_START_POSITIONS = [
     (WINDOW_WIDTH * 0.5, WINDOW_HEIGHT * 0.75),  # Bottom
 ]
 
-PLAYER_RADIUS = 5
-PLAYER_SPEED = 3
+DEFAULT_RADIUS = 5
+DEFAULT_SPEED = 3
+DEFAULT_DEGREES = 4
 TRAIL_WIDTH = 2
+GAP_LENGTH = 0.25
 
 # Screen Settings
 MAX_PLAYERS = 6
@@ -72,13 +74,3 @@ SAVES_DIR = "saves"
 # Add these constants
 GAME_AREA_MARGIN = 50  # Distance from screen edges
 MIN_PLAYER_SPACING = 100  # Minimum distance between players 
-
-# Player Selection UI
-# PLAYER_UI_POSITIONS = {
-#     "fred":     {"key": pygame.K_1, "pos": (-50, -44), "click_area": (30, 40, 150, 80)},
-#     "greenlee": {"key": pygame.K_2, "pos": (-50, -22), "click_area": (30, 90, 150, 130)},
-#     "pinkney":  {"key": pygame.K_3, "pos": (-50, 0),   "click_area": (30, 140, 150, 180)},
-#     "bluebell": {"key": pygame.K_4, "pos": (-50, 22),  "click_area": (30, 190, 150, 230)},
-#     "willem":   {"key": pygame.K_5, "pos": (-50, 44),  "click_area": (30, 240, 150, 280)},
-#     "greydon":  {"key": pygame.K_6, "pos": (-50, 66),  "click_area": (30, 290, 150, 330)}
-# } 
